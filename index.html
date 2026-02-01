@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Always Be My Baby 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --pink-bg: #ffe6f2; --text-main: #d63384; }
+        body { font-family: 'Poppins', sans-serif; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: var(--pink-bg); transition: background-color 1s ease; overflow: hidden; }
+        
+        /* Rose Petals & Butterflies */
+        .butterfly, .petal { position: absolute; z-index: 1; pointer-events: none; }
+        .butterfly { width: 25px; height: 25px; background: rgba(255, 105, 180, 0.5); border-radius: 50% 50% 0 50%; transform: rotate(45deg); animation: fly 8s infinite linear; }
+        .butterfly::before { content: ''; position: absolute; width: 25px; height: 25px; background: rgba(255, 182, 193, 0.5); border-radius: 50% 50% 50% 0; left: -12px; top: -12px; }
+        .petal { background-color: #ff4d4d; border-radius: 150% 0 150% 0; opacity: 0.7; animation: fall linear infinite; }
+        @keyframes fly { 0% { transform: translate(-10vw, 110vh) rotate(45deg); } 100% { transform: translate(110vw, -10vh) rotate(45deg); } }
+        @keyframes fall { 0% { transform: translateY(-10vh) rotate(0deg); } 100% { transform: translateY(110vh) rotate(360deg); } }
+
+        /* Heart Photos */
+        .heart-photo { width: 180px; height: 180px; object-fit: cover; clip-path: url(#heart-clip); margin: 10px; }
+        .page { display: none; width: 85%; max-width: 450px; text-align: center; padding: 30px; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px); border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); z-index: 10; }
+        .page.active { display: block; animation: zoomIn 0.5s ease; }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: var(--text-main); }
+        button { padding: 12px 25px; margin: 10px; border: none; border-radius: 50px; cursor: pointer; font-weight: 600; transition: 0.3s; }
+        .next-btn { background-color: #ff69b4; color: white; }
+        .yes-btn { background-color: #32cd32; color: white; }
+        .no-btn { background-color: #ff4500; color: white; }
+        .svg-defs { width: 0; height: 0; position: absolute; }
+    </style>
+</head>
+<body>
+
+    <svg class="svg-defs"><defs><clipPath id="heart-clip" clipPathUnits="objectBoundingBox"><path d="M0.5,0.2 C0.4,0,0,0,0,0.4 C0,0.7,0.5,1,0.5,1 C0.5,1,1,0.7,1,0.4 C1,0,0.6,0,0.5,0.2" /></clipPath></defs></svg>
+
+    <audio id="bgMusic" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="page1" class="page active">
+        <h1>Happy Valentine's Day! 💖</h1>
+        <p>"You'll always be a part of me..."</p>
+        <button class="next-btn" onclick="startJourney()">Enter Our World ✨</button>
+    </div>
+
+    <div id="page2" class="page">
+        <h1>Our Memories 📸</h1>
+        <div class="photo-container">
+            <img src="photo1.jpg" class="heart-photo" alt="Us">
+            <img src="photo2.jpg" class="heart-photo" alt="Us">
+        </div>
+        <p>In every beat of my heart, there's a memory of you.</p>
+        <button class="next-btn" onclick="nextPage(2, '#ffcccc')">Next ❤️</button>
+    </div>
+
+    <div id="page3" class="page">
+        <h1>Question #1 💕</h1>
+        <p>Do you know that you are my favorite person in the whole universe?</p>
+        <button class="yes-btn" onclick="nextPage(3, '#e6f7ff')">I Know! 🥰</button>
+        <button class="no-btn" onmouseover="moveNo(this)">Think so... 😜</button>
+    </div>
+
+    <div id="page4" class="page">
+        <h1>The Proposal... 💍</h1>
+        <p>Will you always be my baby and my forever Valentine?</p>
+        <button class="yes-btn" onclick="celebrate()">YES! 😍</button>
+    </div>
+
+    <div id="page5" class="page">
+        <h1>A Letter For You 💌</h1>
+        <div style="font-size: 80px; cursor: pointer;" onclick="alert('I love you forever!')">📬</div>
+        <p>You make my world beautiful. Happy Valentine's Day!</p>
+        <button class="next-btn" onclick="location.reload()" style="background-color: #ff1493;">Restart 🔄</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        function createEffect(name, interval, type) {
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.className = type;
+                el.style.left = Math.random() * 100 + 'vw';
+                if(type === 'petal') { el.style.width = el.style.height = (Math.random()*10+10)+'px'; el.style.animationDuration = (Math.random()*3+4)+'s'; }
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 7000);
+            }, interval);
+        }
+        createEffect('butterfly', 1000, 'butterfly');
+        createEffect('petal', 500, 'petal');
+
+        function startJourney() {
+            const music = document.getElementById('bgMusic');
+            music.play().catch(() => console.log("User interaction required first"));
+            nextPage(1, '#ffcccc');
+        }
+
+        function nextPage(current, color) {
+            document.getElementById('page' + current).style.display = 'none';
+            document.getElementById('page' + (current + 1)).classList.add('active');
+            document.body.style.backgroundColor = color;
+        }
+
+        function moveNo(btn) {
+            btn.style.position = 'fixed';
+            btn.style.left = Math.random() * 80 + 'vw';
+            btn.style.top = Math.random() * 80 + 'vh';
+        }
+
+        function celebrate() {
+            confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } });
+            setTimeout(() => nextPage(4, '#f0f8ff'), 1500);
+        }
+    </script>
+</body>
+</html>
